@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { ProjectMedia } from "@/components/projects/ProjectMedia";
 import { Badge } from "@/components/ui/Badge";
@@ -55,17 +55,6 @@ export function ProjectCard({ project }: ProjectCardProps) {
           </Link>
 
           <div className="ml-auto flex items-center gap-3">
-            {isPlaceholder(project.links.demo) ? null : (
-              <a
-                href={project.links.demo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs text-muted transition-colors hover:text-ink"
-              >
-                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                Live Demo
-              </a>
-            )}
             {isPlaceholder(project.links.github) ? null : (
               <a
                 href={project.links.github}

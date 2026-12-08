@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 import { GitHubIcon } from "@/components/ui/BrandIcons";
 import { Badge } from "@/components/ui/Badge";
@@ -12,7 +12,6 @@ interface ProjectHeaderProps {
 }
 
 export function ProjectHeader({ project }: ProjectHeaderProps) {
-  const hasDemo = !isPlaceholder(project.links.demo);
   const hasGithub = !isPlaceholder(project.links.github);
 
   return (
@@ -43,31 +42,18 @@ export function ProjectHeader({ project }: ProjectHeaderProps) {
         ))}
       </div>
 
-      {hasDemo || hasGithub ? (
+      {hasGithub ? (
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          {hasDemo ? (
-            <ButtonLink
-              href={project.links.demo}
-              external
-              size="md"
-              ariaLabel="Live Demo"
-            >
-              Live Demo
-              <ExternalLink className="h-4 w-4" aria-hidden="true" />
-            </ButtonLink>
-          ) : null}
-          {hasGithub ? (
-            <ButtonLink
-              href={project.links.github}
-              external
-              variant="secondary"
-              size="md"
-              ariaLabel="GitHub repository"
-            >
-              <GitHubIcon className="h-4 w-4" />
-              GitHub
-            </ButtonLink>
-          ) : null}
+          <ButtonLink
+            href={project.links.github}
+            external
+            variant="secondary"
+            size="md"
+            ariaLabel="GitHub repository"
+          >
+            <GitHubIcon className="h-4 w-4" />
+            GitHub
+          </ButtonLink>
         </div>
       ) : null}
     </header>

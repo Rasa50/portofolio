@@ -40,9 +40,7 @@ export interface TechGroup {
 }
 
 export interface ProjectLinks {
-  demo?: string;
   github?: string;
-  video?: string;
 }
 
 export interface Project {
@@ -62,7 +60,6 @@ export interface Project {
   preview: ProjectMedia;
   screenshots: ProjectMedia[];
   links: ProjectLinks;
-  showVideo?: boolean;
   featured: boolean;
   order: number;
 }

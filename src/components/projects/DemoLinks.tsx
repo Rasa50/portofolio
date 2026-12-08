@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { ExternalLink, Video } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 
 import { ProjectMedia } from "@/components/projects/ProjectMedia";
 import { GitHubIcon } from "@/components/ui/BrandIcons";
@@ -20,28 +20,12 @@ interface DemoRow {
 export function DemoLinks({ project }: DemoLinksProps) {
   const rows: DemoRow[] = [
     {
-      label: "Live Demo",
-      href: project.links.demo,
-      placeholder: "[Add Live Demo URL]",
-      icon: ExternalLink,
+      label: "Repository",
+      href: project.links.github,
+      placeholder: "[Add GitHub URL]",
+      icon: GitHubIcon,
     },
   ];
-
-  if (project.showVideo) {
-    rows.push({
-      label: "Video Demo",
-      href: project.links.video,
-      placeholder: "[Add Video URL]",
-      icon: Video,
-    });
-  }
-
-  rows.push({
-    label: "Repository",
-    href: project.links.github,
-    placeholder: "[Add GitHub URL]",
-    icon: GitHubIcon,
-  });
 
   return (
     <div className="space-y-4">

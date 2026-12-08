@@ -173,7 +173,6 @@ export const projects: Project[] = [
     links: {
       github: "https://github.com/Rasa50/Kebunku",
     },
-    showVideo: true,
     featured: true,
     order: 1,
   },
@@ -375,8 +374,9 @@ export const projects: Project[] = [
         caption: "Owner dashboard with revenue, occupancy, and profit reporting.",
       },
     ],
-    links: {},
-    showVideo: false,
+    links: {
+      github: "https://github.com/Rasa50/padelBase",
+    },
     featured: true,
     order: 2,
   },
@@ -731,7 +731,6 @@ export const projects: Project[] = [
     links: {
       github: "https://github.com/RIFKY26/pleajarinfix",
     },
-    showVideo: false,
     featured: true,
     order: 4,
   },

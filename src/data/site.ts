@@ -11,5 +11,5 @@ export const site = {
   github: "https://github.com/Rasa50",
   linkedin: "https://www.linkedin.com/in/rafiahmadalfarisi/",
   resume:
-    "https://drive.google.com/file/d/1bzjk5mCMkT-bTgPkMAxhfdXl66SMLRcY/view?usp=sharing",
+    "https://drive.google.com/file/d/1dlAnLoVqqnFRLIkLCLZkM7_otm1RVO7c/view?usp=sharing",
 };
