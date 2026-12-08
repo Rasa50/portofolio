@@ -28,7 +28,7 @@ export function BrowserMockup({ media, size = "card" }: BrowserMockupProps) {
         </span>
       </div>
 
-      <div className="relative aspect-[16/10] bg-grid-sm">
+      <div className="relative aspect-[11/5] bg-grid-sm">
         {pending ? (
           <div className="flex h-full w-full flex-col items-center justify-center gap-2 px-4 text-center">
             <Monitor className="h-5 w-5 text-muted" aria-hidden="true" />
@@ -44,6 +44,7 @@ export function BrowserMockup({ media, size = "card" }: BrowserMockupProps) {
             src={media.src}
             alt={media.alt}
             fill
+            priority={size === "detail"}
             className="object-cover object-top"
             sizes={
               size === "card"

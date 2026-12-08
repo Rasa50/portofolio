@@ -85,22 +85,38 @@ export function BackgroundArt() {
           <circle cx="70" cy="120" r="14" stroke="rgb(32 164 243 / 0.15)" strokeWidth="1" fill="none" />
           <path d="M 240,420 h 10 M 245,415 v 10" />
 
-          {/* Top Right Area */}
-          <path d="M calc(100% - 120px),160 h 14 M calc(100% - 113px),153 v 14" />
-          <circle cx="calc(100% - 113px)" cy="160" r="18" stroke="rgb(32 164 243 / 0.16)" strokeWidth="1" strokeDasharray="3 3" fill="none" />
           
           {/* Middle & Lower Coordinates */}
           <path d="M 140,820 h 10 M 145,815 v 10" />
-          <path d="M calc(100% - 180px),860 h 12 M calc(100% - 174px),854 v 12" />
-          <path d="M calc(100% - 90px),1420 h 10 M calc(100% - 85px),1415 v 10" />
         </g>
 
         {/* Corner Precision Tech Brackets (Top Corners) */}
         <g stroke="rgb(32 164 243 / 0.3)" strokeWidth="1.5">
           <path d="M 24,40 H 44 M 24,40 V 60" />
-          <path d="M calc(100% - 24px),40 H calc(100% - 44px) M calc(100% - 24px),40 V 60" />
         </g>
       </svg>
+
+      {/* Right-edge markers pinned with CSS so they keep to the viewport edge */}
+      <div className="absolute right-[93px] top-[140px] h-10 w-10">
+        <svg viewBox="0 0 40 40" className="h-full w-full" fill="none" stroke="rgb(32 164 243 / 0.4)" strokeWidth="1.2">
+          <path d="M 13,20 H 27 M 20,13 V 27" />
+          <circle cx="20" cy="20" r="18" stroke="rgb(32 164 243 / 0.16)" strokeWidth="1" strokeDasharray="3 3" />
+        </svg>
+      </div>
+
+      <div className="absolute right-[154px] top-[840px] h-10 w-10">
+        <svg viewBox="0 0 40 40" className="h-full w-full" fill="none" stroke="rgb(32 164 243 / 0.4)" strokeWidth="1.2">
+          <path d="M 14,20 H 26 M 20,14 V 26" />
+        </svg>
+      </div>
+
+      <div className="absolute right-[65px] top-[1400px] h-10 w-10">
+        <svg viewBox="0 0 40 40" className="h-full w-full" fill="none" stroke="rgb(32 164 243 / 0.4)" strokeWidth="1.2">
+          <path d="M 15,20 H 25 M 20,15 V 25" />
+        </svg>
+      </div>
+
+      <div className="absolute right-6 top-10 h-5 w-5 border-r-[1.5px] border-t-[1.5px] border-[rgba(32,164,243,0.3)]" />
     </div>
   );
 }

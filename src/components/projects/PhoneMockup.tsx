@@ -43,6 +43,7 @@ export function PhoneMockup({ media, size = "card" }: PhoneMockupProps) {
             src={media.src}
             alt={media.alt}
             fill
+            priority={size === "detail"}
             className="object-cover object-top"
             sizes={size === "card" ? "140px" : "250px"}
           />
