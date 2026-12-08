@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight, CircleDot } from "lucide-react";
+import { ArrowLeft, ArrowRight, CircleDot } from "lucide-react";
 
 import { ArchitectureDiagram } from "@/components/projects/ArchitectureDiagram";
 import { ChallengeList } from "@/components/projects/ChallengeList";
@@ -10,7 +10,6 @@ import { ProjectHeader } from "@/components/projects/ProjectHeader";
 import { ProjectMedia } from "@/components/projects/ProjectMedia";
 import { ProjectSection } from "@/components/projects/ProjectSection";
 import { TechStackGrid } from "@/components/projects/TechStackGrid";
-import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { PendingInline } from "@/components/ui/Pending";
 import { Paragraphs } from "@/components/ui/Pending";
@@ -59,7 +58,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   }
 
   const nextProject = getAdjacentProject(project.slug);
-  const hasGithub = !isPlaceholder(project.links.github);
 
   return (
     <Container className="max-w-4xl py-10 sm:py-14">
@@ -69,12 +67,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <div className="overflow-hidden rounded-xl border border-line bg-surface">
           <ProjectMedia media={project.preview} size="detail" />
         </div>
-        {isPlaceholder(project.preview.src) ? (
-          <p className="mt-2 font-mono text-[11px] leading-relaxed text-muted">
-            Screenshot pending — a labeled placeholder is shown until the real
-            application capture is added.
-          </p>
-        ) : project.preview.caption ? (
+        {project.preview.caption ? (
           <p className="mt-2 font-mono text-[11px] leading-relaxed text-muted">
             {project.preview.caption}
           </p>
@@ -152,28 +145,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
         <ProjectSection index="09" title="Demo">
           <DemoLinks project={project} />
-        </ProjectSection>
-
-        <ProjectSection index="10" title="GitHub">
-          {hasGithub ? (
-            <ButtonLink
-              href={project.links.github}
-              external
-              variant="secondary"
-              size="md"
-              ariaLabel="Open repository"
-            >
-              Open Repository
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </ButtonLink>
-          ) : (
-            <div className="rounded-xl border border-dashed border-line bg-paper p-5">
-              <p className="font-mono text-sm text-muted">[Add GitHub URL]</p>
-              <p className="mt-1 text-xs leading-relaxed text-muted">
-                Repository link will be added when available.
-              </p>
-            </div>
-          )}
         </ProjectSection>
       </div>
 

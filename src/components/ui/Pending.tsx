@@ -54,10 +54,7 @@ export function Paragraphs({ items, className }: ParagraphsProps) {
               key={`${item}-${index}`}
               className="rounded-lg border border-dashed border-line bg-paper px-4 py-3"
             >
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-                TODO
-              </p>
-              <p className="mt-1.5 font-mono text-sm text-muted">{item}</p>
+              <p className="font-mono text-sm text-muted">{item}</p>
             </div>
           );
         }
